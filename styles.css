@@ -1,0 +1,74 @@
+:root{--noche:#0d2440;--rojo:#a8142d;--rojo2:#86102a;--oro:#e3b75a;--papel:#fffaf0;--pino:#1f6b43;--w:min(90vw,460px)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;font-family:Lora,Georgia,serif;background:radial-gradient(circle at 50% 30%,#1d4a72,var(--noche) 70%) fixed;color:var(--papel);overflow-x:hidden}
+h1,h2,.firma{font-family:'Great Vibes',cursive;font-weight:400}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+
+#luces{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #0a3322;z-index:5}
+#luces i{width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:titilar 1.6s ease-in-out infinite alternate;margin-top:4px}
+@keyframes titilar{to{opacity:.35;box-shadow:0 0 4px var(--c)}}
+
+#escena{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;text-align:center;padding:4rem 1rem 7rem;transition:opacity .7s,transform .7s}
+#escena.fuera{opacity:0;transform:translateY(60px) scale(.92)}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);text-shadow:0 0 18px #e3b75a88}
+.pista{font-style:italic;animation:latir 2s ease-in-out infinite}
+
+#sobre{position:relative;width:var(--w);height:calc(var(--w)*.65);perspective:1200px;filter:drop-shadow(0 22px 25px #0008);animation:flotar 4s ease-in-out infinite}
+#sobre.abriendo{animation:temblar .5s}
+@keyframes flotar{50%{translate:0 -10px}}
+@keyframes temblar{25%{rotate:-2deg}75%{rotate:2deg}}
+@keyframes latir{50%{opacity:.55}}
+
+.fondo,.frente,.solapa,.asomo{position:absolute;inset:0}
+.fondo{background:#640a1e;border-radius:8px;z-index:1}
+.asomo{inset:6% 5%;z-index:2;background:var(--papel);border:3px double var(--oro);display:flex;justify-content:center;padding-top:8%;transition:transform 1.1s cubic-bezier(.3,.8,.3,1) .9s}
+.asomo svg{width:30%;height:30%}
+.frente{z-index:3;border-radius:0 0 8px 8px;background:linear-gradient(32deg,transparent 49.6%,var(--oro) 50%,transparent 50.6%) left bottom/50% 100% no-repeat,linear-gradient(-32deg,transparent 49.6%,var(--oro) 50%,transparent 50.6%) right bottom/50% 100% no-repeat,repeating-linear-gradient(45deg,var(--rojo) 0 14px,#b01833 14px 28px);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.solapa{z-index:4;height:62%;background:linear-gradient(var(--rojo2),#bd1c39);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease-in-out .35s,z-index 0s .8s}
+.abriendo .solapa{transform:rotateX(180deg);z-index:1}
+.abriendo .asomo{transform:translateY(-55%)}
+
+#sello{position:absolute;z-index:5;left:50%;top:60%;translate:-50% -50%;width:82px;height:82px;border:0;background:none;cursor:pointer;border-radius:50%;animation:brillo 1.8s ease-out infinite}
+.mitad{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--oro) 45%,#9c7426);box-shadow:inset 0 0 0 6px #b98d35;transition:transform .7s ease-in,opacity .7s}
+.izq{clip-path:polygon(0 0,55% 0,42% 35%,58% 62%,46% 100%,0 100%)}
+.der{clip-path:polygon(55% 0,100% 0,100% 100%,46% 100%,58% 62%,42% 35%)}
+#sello b{position:relative;font-size:2.2rem;color:#7a551a;transition:opacity .2s}
+.abriendo #sello{pointer-events:none;animation:none}
+.abriendo .izq{transform:translate(-55px,45px) rotate(-70deg);opacity:0}
+.abriendo .der{transform:translate(55px,45px) rotate(70deg);opacity:0}
+.abriendo #sello b{opacity:0}
+@keyframes brillo{from{box-shadow:0 0 0 0 #ffe9a8cc}to{box-shadow:0 0 0 24px #ffe9a800}}
+
+.chispa{position:fixed;z-index:30;pointer-events:none;color:#ffe08a;animation:volar 1.2s ease-out forwards}
+@keyframes volar{to{transform:translate(var(--x),var(--y)) rotate(360deg) scale(.2);opacity:0}}
+
+#carta{min-height:100vh;display:grid;place-items:center;padding:3.5rem 1rem 8rem}
+.papel{position:relative;width:min(100%,620px);background:radial-gradient(#e3b75a33 1.5px,transparent 2px) 0 0/28px 28px,var(--papel);color:#33241c;text-align:center;padding:3.5rem clamp(1.6rem,6vw,3.5rem) 2.5rem;border:8px solid var(--rojo);outline:3px solid var(--oro);outline-offset:-16px;border-radius:6px;box-shadow:0 30px 60px #0009;animation:desplegar 1.2s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:top}
+@keyframes desplegar{0%{opacity:0;transform:perspective(900px) rotateX(-85deg) scale(.5)}60%{opacity:1}}
+.papel>:not(svg){animation:aparecer .8s .7s both}
+@keyframes aparecer{from{opacity:0;transform:translateY(14px)}}
+.esquina{position:absolute;width:120px;height:84px;top:-38px}
+.a{left:-20px;rotate:-25deg}.b{right:-20px;rotate:25deg}
+.estrella{color:var(--oro);font-size:2.4rem;text-shadow:0 0 12px var(--oro)}
+h2{color:var(--rojo);font-size:clamp(2.8rem,10vw,4rem);margin-bottom:1.2rem}
+.mensaje{line-height:1.8;font-size:1.08rem;overflow-wrap:break-word}
+.mensaje p{margin-bottom:1rem}
+.firma{color:var(--pino);font-size:2rem}
+.adorno{font-size:1.6rem;margin:1rem 0}
+#cerrar{font:inherit;background:var(--pino);color:#fff;border:0;border-radius:99px;padding:.6rem 1.6rem;cursor:pointer}
+
+#disco{position:fixed;right:18px;bottom:18px;width:88px;height:88px;border:0;background:none;cursor:pointer;z-index:25}
+.vinilo{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:conic-gradient(from 20deg,transparent,#fff3,transparent 25%,transparent 50%,#fff3,transparent 75%),repeating-radial-gradient(#111 0 2px,#2b2b2b 3px 4px);box-shadow:0 0 0 3px var(--oro),0 8px 18px #0009;animation:girar 3s linear infinite paused}
+.etiqueta{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--rojo);font-size:1.2rem}
+.brazo{position:absolute;top:-8px;right:4px;width:5px;height:48px;background:#ddd;border-radius:4px;transform-origin:top;rotate:-25deg;transition:rotate .5s}
+#disco.sonando .vinilo{animation-play-state:running}
+#disco.sonando .brazo{rotate:28deg}
+@keyframes girar{to{transform:rotate(360deg)}}
+#aviso{position:fixed;right:18px;bottom:118px;max-width:240px;z-index:25;background:var(--papel);color:var(--rojo);border-radius:8px;font-size:.9rem}
+#aviso:not(:empty){padding:.6rem .8rem}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+@media (prefers-reduced-motion:reduce){
+  #sobre,#sello,.pista,#luces i,.papel,.papel>:not(svg){animation:none}
+}
